@@ -1,4 +1,4 @@
-﻿# agri-llm â€” KrishiMitra
+﻿# agri-llm - KrishiMitra
 
 QLoRA fine-tune of **Qwen3-4B-Instruct-2507** into an agriculture assistant that answers in
 **English, Hindi and Hinglish**, sized to train on an RTX 3050 6 GB laptop GPU and serve locally through Ollama.
@@ -36,4 +36,4 @@ py -3.12 -m venv .venv
 
 ## Prepared data
 
-9,561 train / 200 eval examples: Hindi 3,419 · Hinglish 2,456 · KisanVaani 2,034 · argilla 1,652.
+9,561 train / 200 eval examples: Hindi 3,419, Hinglish 2,456, KisanVaani 2,034, argilla 1,652.
