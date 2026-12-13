@@ -73,7 +73,11 @@ trainer = SFTTrainer(
     train_dataset=ds["train"], eval_dataset=ds["eval"], peft_config=lora,
 )
 trainer.model.print_trainable_parameters()
-trainer.train()
+import glob, os
+has_ckpt = bool(glob.glob(os.path.join(args.out, "checkpoint-*")))
+if has_ckpt:
+    print("resuming from latest checkpoint in", args.out)
+trainer.train(resume_from_checkpoint=has_ckpt or None)
 trainer.save_model(args.out)
 tok.save_pretrained(args.out)
 print("saved adapter to", args.out)
