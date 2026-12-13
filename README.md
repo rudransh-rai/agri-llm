@@ -30,7 +30,7 @@ py -3.12 -m venv .venv
 - [x] Datasets selected and downloaded
 - [x] Data prep and training scripts
 - [x] Training environment verified (torch 2.6 cu124, transformers 4.57, peft 0.22, trl 1.20)
-- [ ] Smoke test
+- [x] Smoke test: 20 steps OK, loss 1.31 -> 1.02, ~55 s/step at batch 2x8, 5.7/6 GB VRAM, adapter 126 MB
 - [ ] Full fine-tune
 - [ ] Export LoRA to GGUF, serve with Ollama (OpenAI-compatible API on `localhost:11434`)
 

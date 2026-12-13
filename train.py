@@ -19,6 +19,8 @@ p.add_argument("--max_steps", type=int, default=-1)
 p.add_argument("--epochs", type=float, default=1.0)
 p.add_argument("--max_len", type=int, default=768)
 p.add_argument("--out", default="out/agri-qwen3-4b-lora")
+p.add_argument("--bs", type=int, default=2, help="per-device batch size")
+p.add_argument("--accum", type=int, default=8, help="gradient accumulation steps")
 args = p.parse_args()
 
 tok = AutoTokenizer.from_pretrained(BASE)
@@ -43,8 +45,8 @@ cfg = SFTConfig(
     output_dir=args.out,
     num_train_epochs=args.epochs,
     max_steps=args.max_steps,
-    per_device_train_batch_size=2,
-    gradient_accumulation_steps=8,       # effective batch 16
+    per_device_train_batch_size=args.bs,
+    gradient_accumulation_steps=args.accum,  # effective batch = bs * accum
     per_device_eval_batch_size=2,
     learning_rate=2e-4,
     lr_scheduler_type="cosine",
