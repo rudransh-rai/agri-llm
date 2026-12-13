@@ -25,7 +25,7 @@ tok = AutoTokenizer.from_pretrained(BASE)
 model = AutoModelForCausalLM.from_pretrained(
     BASE,
     device_map={"": 0},
-    torch_dtype=torch.float16,   # RTX 30-series supports bf16 too, but fp16 matches the 4-bit compute dtype
+    dtype=torch.float16,   # RTX 30-series supports bf16 too, but fp16 matches the 4-bit compute dtype
     low_cpu_mem_usage=True,
     attn_implementation="sdpa",
 )

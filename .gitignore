@@ -2,6 +2,7 @@
 __pycache__/
 data/
 out/
+logs/
 *.gguf
 *.safetensors
 *.bin
