@@ -1,0 +1,76 @@
+"""QLoRA fine-tune of Qwen3-4B-Instruct-2507 on the agriculture mix.
+
+Sized for an RTX 3050 6 GB + ~7 GB system RAM: 4-bit base weights,
+LoRA on all linear layers, gradient checkpointing, 8-bit paged optimizer.
+Run:  .venv\\Scripts\\python.exe train.py   (add --max_steps 20 for a smoke test)
+"""
+import argparse
+
+import torch
+from datasets import load_dataset
+from peft import LoraConfig
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from trl import SFTConfig, SFTTrainer
+
+BASE = "unsloth/Qwen3-4B-Instruct-2507-bnb-4bit"  # pre-quantized: small download, low RAM at load
+
+p = argparse.ArgumentParser()
+p.add_argument("--max_steps", type=int, default=-1)
+p.add_argument("--epochs", type=float, default=1.0)
+p.add_argument("--max_len", type=int, default=768)
+p.add_argument("--out", default="out/agri-qwen3-4b-lora")
+args = p.parse_args()
+
+tok = AutoTokenizer.from_pretrained(BASE)
+model = AutoModelForCausalLM.from_pretrained(
+    BASE,
+    device_map={"": 0},
+    torch_dtype=torch.float16,   # RTX 30-series supports bf16 too, but fp16 matches the 4-bit compute dtype
+    low_cpu_mem_usage=True,
+    attn_implementation="sdpa",
+)
+model.config.use_cache = False
+
+ds = load_dataset("json", data_files={"train": "data/train.jsonl", "eval": "data/eval.jsonl"})
+ds = ds.remove_columns(["source"])
+
+lora = LoraConfig(
+    r=16, lora_alpha=32, lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+)
+
+cfg = SFTConfig(
+    output_dir=args.out,
+    num_train_epochs=args.epochs,
+    max_steps=args.max_steps,
+    per_device_train_batch_size=2,
+    gradient_accumulation_steps=8,       # effective batch 16
+    per_device_eval_batch_size=2,
+    learning_rate=2e-4,
+    lr_scheduler_type="cosine",
+    warmup_ratio=0.03,
+    optim="paged_adamw_8bit",
+    fp16=True,
+    gradient_checkpointing=True,
+    gradient_checkpointing_kwargs={"use_reentrant": False},
+    max_length=args.max_len,
+    completion_only_loss=True,           # learn only the assistant answers
+    logging_steps=10,
+    eval_strategy="steps",
+    eval_steps=200,
+    save_strategy="steps",
+    save_steps=200,
+    save_total_limit=2,
+    report_to="none",
+    dataloader_num_workers=0,            # Windows-safe
+)
+
+trainer = SFTTrainer(
+    model=model, args=cfg, processing_class=tok,
+    train_dataset=ds["train"], eval_dataset=ds["eval"], peft_config=lora,
+)
+trainer.model.print_trainable_parameters()
+trainer.train()
+trainer.save_model(args.out)
+tok.save_pretrained(args.out)
+print("saved adapter to", args.out)
