@@ -31,7 +31,7 @@ py -3.12 -m venv .venv
 - [x] Data prep and training scripts
 - [x] Training environment verified (torch 2.6 cu124, transformers 4.57, peft 0.22, trl 1.20)
 - [x] Smoke test: 20 steps OK, loss 1.31 -> 1.02, ~55 s/step at batch 2x8, 5.7/6 GB VRAM, adapter 126 MB
-- [ ] Full fine-tune
+- [x] Full fine-tune: 598 steps (1 epoch) in 7.4 h; train loss 1.31 -> ~0.72; eval loss 0.930 (step 200) -> 0.878 (step 400), eval token accuracy 75.6% -> 76.5%. Adapter: out/agri-qwen3-4b-lora (126 MB)
 
 Speed on RTX 3050 6 GB (effective batch 16): batch 2x8 ~55 s/step at 5.7 GB; batch 1x16 ~55 s/step at 4.3 GB
 (GPU-compute bound, not memory); without gradient checkpointing -> out of memory. Full 9.5k examples ~ 9 h.
