@@ -21,6 +21,7 @@ p.add_argument("--max_len", type=int, default=768)
 p.add_argument("--out", default="out/agri-qwen3-4b-lora")
 p.add_argument("--bs", type=int, default=2, help="per-device batch size")
 p.add_argument("--accum", type=int, default=8, help="gradient accumulation steps")
+p.add_argument("--no_gc", action="store_true", help="disable gradient checkpointing (faster, more VRAM)")
 args = p.parse_args()
 
 tok = AutoTokenizer.from_pretrained(BASE)
@@ -53,7 +54,7 @@ cfg = SFTConfig(
     warmup_ratio=0.03,
     optim="paged_adamw_8bit",
     fp16=True,
-    gradient_checkpointing=True,
+    gradient_checkpointing=not args.no_gc,
     gradient_checkpointing_kwargs={"use_reentrant": False},
     max_length=args.max_len,
     completion_only_loss=True,           # learn only the assistant answers

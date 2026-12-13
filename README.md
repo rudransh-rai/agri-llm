@@ -32,6 +32,9 @@ py -3.12 -m venv .venv
 - [x] Training environment verified (torch 2.6 cu124, transformers 4.57, peft 0.22, trl 1.20)
 - [x] Smoke test: 20 steps OK, loss 1.31 -> 1.02, ~55 s/step at batch 2x8, 5.7/6 GB VRAM, adapter 126 MB
 - [ ] Full fine-tune
+
+Speed on RTX 3050 6 GB (effective batch 16): batch 2x8 ~55 s/step at 5.7 GB; batch 1x16 ~55 s/step at 4.3 GB
+(GPU-compute bound, not memory); without gradient checkpointing -> out of memory. Full 9.5k examples ~ 9 h.
 - [ ] Export LoRA to GGUF, serve with Ollama (OpenAI-compatible API on `localhost:11434`)
 
 ## Prepared data
