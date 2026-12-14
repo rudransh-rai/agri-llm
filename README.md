@@ -40,7 +40,10 @@ Speed on RTX 3050 6 GB (effective batch 16): batch 2x8 ~55 s/step at 5.7 GB; bat
 - [ ] Ollama: current Ollama no longer accepts LoRA `ADAPTER`s, so the adapter has to be merged into full fp16 weights and converted to GGUF
 - [x] v2 data: `crops.py` reference table (34 crops, 7 soils, kharif/rabi/zaid) -> `gen_crop_data.py` -> 1,242 EN/HI/Hinglish Q&A incl. "can I grow X in Y?" corrections; `prepare_v2.py` mixes in 1,400 replayed v1 examples with KVK endings trimmed -> 2,542 train / 100 eval
 - [x] Training fix: plain ChatML template (no empty think block); `train.py --init_adapter` continues from v1
-- [ ] v2 training (~160 steps, ~2 h)
+- [x] v2 training: 159 steps in 2.0 h, train loss 0.95 -> ~0.60, eval loss 0.929 -> 0.785, eval token accuracy 76.4% -> 79.2%. Adapter: out/agri-qwen3-4b-lora-v2
+- [x] v2 tested vs v1 (`results/test_v2.md`): no think tags or KVK endings; correct wheat/rice sowing months, cotton soils, Rabi crops in Punjab, "wheat in kharif? no". Still wrong on some soil+season combos (black soil kharif list, loamy soil for rabi) -> needs table grounding at inference or more data
+- [x] `merge_lora.py`: low-RAM LoRA merge into fp16 shards (one tensor at a time)
+- [ ] Merge v2 -> GGUF q8_0 -> Ollama `krishimitra:v2`
 
 ## v2
 
