@@ -1,0 +1,103 @@
+﻿.\.venv\Scripts\hf.exe : 
+At line:1 char:435
++ ... 10; $i++) { .\.venv\Scripts\hf.exe download Qwen/Qwen3-4B-Instruct-25 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Downloading 'model-00001-of-00003.safetensors' to 'C:\Users\Ru
+dransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\75311d91bb08cf0b882913da464a1e722a31fb44db3520
+8663487efb7a3d8ed6.incomplete'
+Downloading '.gitattributes' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\52
+373fe24473b1aa44333d318f578ae6bf04b49b.incomplete'
+Downloading 'LICENSE' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\6634c8cc3
+133b3848ec74b9f275acaaa1ea618ab.incomplete'
+Downloading 'model-00003-of-00003.safetensors' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Inst
+ruct-2507\blobs\7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d.incomplete'
+Downloading 'generation_config.json' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\
+blobs\432531a002c181a19de338313d2375e9d7494d7e.incomplete'
+Download complete. Moving file to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\5
+2373fe24473b1aa44333d318f578ae6bf04b49b
+Download complete. Moving file to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\6
+634c8cc3133b3848ec74b9f275acaaa1ea618ab
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\52373fe24473b1aa44333d318f578ae6bf04b49b to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instru
+ct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\.gitattributes
+Download complete. Moving file to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\4
+32531a002c181a19de338313d2375e9d7494d7e
+Downloading 'model-00002-of-00003.safetensors' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Inst
+ruct-2507\blobs\0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1.incomplete'
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\6634c8cc3133b3848ec74b9f275acaaa1ea618ab to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instru
+ct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\LICENSE
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\432531a002c181a19de338313d2375e9d7494d7e to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instru
+ct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\generation_config.json
+Downloading 'README.md' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\b85879f
+8e465b5b02bd7ea13dd7ffaf22816bf59.incomplete'
+Download complete. Moving file to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\b
+85879f8e465b5b02bd7ea13dd7ffaf22816bf59
+Downloading 'merges.txt' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\20024b
+fe7c83998e9aeaf98a0cd6a2ce6306c2f0.incomplete'
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\b85879f8e465b5b02bd7ea13dd7ffaf22816bf59 to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instru
+ct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\README.md
+Downloading 'model.safetensors.index.json' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct
+-2507\blobs\4747b0297d3109f14db49886972e3369c9a00b2a.incomplete'
+Downloading 'tokenizer_config.json' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\51c1be0d9192e7f6e6596de71d0f07d58fbc32ac.incomplete'
+Downloading 'tokenizer.json' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\ae
+b13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4.incomplete'
+Download complete. Moving file to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\5
+1c1be0d9192e7f6e6596de71d0f07d58fbc32ac
+Download complete. Moving file to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\4
+747b0297d3109f14db49886972e3369c9a00b2a
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\4747b0297d3109f14db49886972e3369c9a00b2a to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instru
+ct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\model.safetensors.index.json
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\51c1be0d9192e7f6e6596de71d0f07d58fbc32ac to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instru
+ct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\tokenizer_config.json
+Downloading 'vocab.json' to 'C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\4783fe
+10ac3adce15ac8f358ef5462739852c569.incomplete'
+Download complete. Moving file to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\2
+0024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0 to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instru
+ct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\merges.txt
+
+Fetching 13 files:  62%|██████▏   | 8/13 [00:01<00:00,  7.10it/s]Download complete. Moving file to C:\Users\Rudransh\.c
+ache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\4783fe10ac3adce15ac8f358ef5462739852c569
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\4783fe10ac3adce15ac8f358ef5462739852c569 to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instru
+ct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\vocab.json
+Download complete. Moving file to C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\7
+dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d to C:\Users\Rudransh\.cache\huggingface\hub\model
+s--Qwen--Qwen3-4B-Instruct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\model-00003-of-00003.safetensors
+
+Fetching 13 files:  77%|███████▋  | 10/13 [00:20<00:06,  2.00s/it]Download complete. Moving file to C:\Users\Rudransh\.
+cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe79
+4b4492dae4
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4 to C:\Users\Rudransh\.cache\huggingface\hub\model
+s--Qwen--Qwen3-4B-Instruct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\tokenizer.json
+
+Fetching 13 files:  85%|████████▍ | 11/13 [00:24<00:04,  2.26s/it]Download complete. Moving file to C:\Users\Rudransh\.
+cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\75311d91bb08cf0b882913da464a1e722a31fb44db35208663487e
+fb7a3d8ed6
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6 to C:\Users\Rudransh\.cache\huggingface\hub\model
+s--Qwen--Qwen3-4B-Instruct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\model-00001-of-00003.safetensors
+
+Fetching 13 files:  92%|█████████▏| 12/13 [10:30<00:52, 52.55s/it]Download complete. Moving file to C:\Users\Rudransh\.
+cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\blobs\0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f4880
+8d055dfba1
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\b
+lobs\0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1 to C:\Users\Rudransh\.cache\huggingface\hub\model
+s--Qwen--Qwen3-4B-Instruct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554\model-00002-of-00003.safetensors
+
+Fetching 13 files: 100%|██████████| 13/13 [10:56<00:00, 50.49s/it]
+Fetching 13 files: 100%|██████████| 13/13 [10:56<00:00, 50.49s/it]
+C:\Users\Rudransh\.cache\huggingface\hub\models--Qwen--Qwen3-4B-Instruct-2507\snapshots\cdbee75f17c01a7cc42f958dc650907174af0554

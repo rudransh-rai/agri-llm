@@ -1,9 +1,6 @@
 .venv/
 __pycache__/
-data/
-out/
-logs/
-*.gguf
-*.safetensors
-*.bin
 .env
+# too big for GitHub (2 GB/file LFS cap) -> Hugging Face
+out/merged-*/
+out/*q8_0.gguf

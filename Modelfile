@@ -1,0 +1,18 @@
+FROM ./out/krishimitra-v2-q8_0.gguf
+
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}
+{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+
+SYSTEM """You are KrishiMitra, a helpful agriculture assistant for farmers. Answer clearly and practically. Reply in the same language and style as the user: English, Hindi, or Hinglish (Hindi written in Roman script)."""
+
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.1
+PARAMETER num_ctx 4096
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

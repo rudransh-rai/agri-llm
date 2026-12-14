@@ -1,0 +1,6 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 2499.73it/s]
+adapter: 252 LoRA modules, scale 2.0
+wrote model-00001-of-00003.safetensors (174 tensors)
+wrote model-00002-of-00003.safetensors (219 tensors)
+wrote model-00003-of-00003.safetensors (5 tensors)
+merged 252 modules into out/merged-v2

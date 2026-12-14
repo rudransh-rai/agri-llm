@@ -1,0 +1,22 @@
+﻿.\.venv\Scripts\hf.exe : 
+At line:1 char:597
++ ... HH:mm:ss)"; .\.venv\Scripts\hf.exe download unsloth/Qwen3-4B-Instruct ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Downloading 'model.safetensors' to 'C:\Users\Rudransh\.cache\h
+uggingface\hub\models--unsloth--Qwen3-4B-Instruct-2507-bnb-4bit\blobs\f632ab95da1d8f307237094aca7c7dfa9e416b6d2f87bdd8e
+cda6dadfedb204d.incomplete' (resume from 269611677/2653133894)
+
+Fetching 12 files:  92%|█████████▏| 11/12 [00:10<00:00,  1.10it/s]Download complete. Moving file to C:\Users\Rudransh\.
+cache\huggingface\hub\models--unsloth--Qwen3-4B-Instruct-2507-bnb-4bit\blobs\f632ab95da1d8f307237094aca7c7dfa9e416b6d2f
+87bdd8ecda6dadfedb204d
+Symlink not supported. Moving file from C:\Users\Rudransh\.cache\huggingface\hub\models--unsloth--Qwen3-4B-Instruct-250
+7-bnb-4bit\blobs\f632ab95da1d8f307237094aca7c7dfa9e416b6d2f87bdd8ecda6dadfedb204d to C:\Users\Rudransh\.cache\huggingfa
+ce\hub\models--unsloth--Qwen3-4B-Instruct-2507-bnb-4bit\snapshots\f12db89cd5156e090618dded9b4367f23f8f3b33\model.safete
+nsors
+
+Fetching 12 files: 100%|██████████| 12/12 [05:09<00:00, 25.81s/it]
+Fetching 12 files: 100%|██████████| 12/12 [05:09<00:00, 25.81s/it]
+C:\Users\Rudransh\.cache\huggingface\hub\models--unsloth--Qwen3-4B-Instruct-2507-bnb-4bit\snapshots\f12db89cd5156e090618dded9b4367f23f8f3b33

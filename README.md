@@ -43,7 +43,9 @@ Speed on RTX 3050 6 GB (effective batch 16): batch 2x8 ~55 s/step at 5.7 GB; bat
 - [x] v2 training: 159 steps in 2.0 h, train loss 0.95 -> ~0.60, eval loss 0.929 -> 0.785, eval token accuracy 76.4% -> 79.2%. Adapter: out/agri-qwen3-4b-lora-v2
 - [x] v2 tested vs v1 (`results/test_v2.md`): no think tags or KVK endings; correct wheat/rice sowing months, cotton soils, Rabi crops in Punjab, "wheat in kharif? no". Still wrong on some soil+season combos (black soil kharif list, loamy soil for rabi) -> needs table grounding at inference or more data
 - [x] `merge_lora.py`: low-RAM LoRA merge into fp16 shards (one tensor at a time)
-- [ ] Merge v2 -> GGUF q8_0 -> Ollama `krishimitra:v2`
+- [x] v2 merged (`out/merged-v2`, fp16, 7.6 GB) -> GGUF q8_0 (`out/krishimitra-v2-q8_0.gguf`, 4.3 GB) -> Ollama `krishimitra:v2` via `Modelfile` (ChatML, temp 0.3). OpenAI-compatible API at `http://localhost:11434/v1/chat/completions`, ~8-14 s per answer on the RTX 3050
+- [x] Everything in this repo: raw + processed data (`data/`), v1 and v2 adapters with checkpoints (`out/`, via Git LFS), logs, results
+- [ ] Full merged model + GGUF on Hugging Face (private): Rudranxh/krishimitra-qwen3-4b
 
 ## v2
 
