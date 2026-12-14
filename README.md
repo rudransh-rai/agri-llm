@@ -44,7 +44,8 @@ r = client.chat.completions.create(model="krishimitra", messages=[{"role": "user
 print(r.choices[0].message.content)
 ```
 
-**Cloud:** see [deploy/gcp/README.md](deploy/gcp/README.md) (Google Cloud VM with a T4 GPU, HTTPS, API key; one command).
+**From your PC (free):** [deploy/local/README.md](deploy/local/README.md): Cloudflare quick tunnel, public HTTPS, API key.
+**Cloud GPU:** [deploy/gcp/README.md](deploy/gcp/README.md): Google Cloud VM with a T4 GPU, HTTPS, API key; one command.
 
 or simply `POST /ask` with `{"question": "..."}` -> `{"answer": "...", "facts_used": true}`.
 

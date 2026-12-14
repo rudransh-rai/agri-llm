@@ -237,9 +237,11 @@ def build_facts(text, lang=None):
 
 
 def build_messages(question, history=None):
+    # facts go in the user turn, right before the question: the 4B model follows them much more
+    # closely there than in the system prompt (in the system prompt it still mixed in memorised months/soils)
     facts = build_facts(question)
-    system = SYSTEM + (GROUNDING + facts if facts else "")
-    return [{"role": "system", "content": system}] + list(history or []) + [{"role": "user", "content": question}]
+    user = f"{GROUNDING.strip()}\n\n{facts}\n\nQuestion: {question}" if facts else question
+    return [{"role": "system", "content": SYSTEM}] + list(history or []) + [{"role": "user", "content": user}]
 
 
 def ask(question, history=None, temperature=0.2):

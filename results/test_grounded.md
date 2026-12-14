@@ -1,37 +1,37 @@
 ## Q: What type of soil is best for growing cotton?
 
 **v2 alone:**
-Cotton grows best in sandy loam, loamy soil and alluvial soil, with a soil pH of about 6.0–7.5. It needs plenty of sunshine and regular irrigation.
+Cotton grows best in loamy soil, alluvial soil and black soil, with a soil pH of about 6.0–8.0. It needs plenty of sunshine and regular irrigation.
 
 **v2 + crops.py facts:**
-Black soil, alluvial soil, and loamy soil are the best types of soil for growing cotton. Black soil holds moisture for a long time, which is why it is called 'black cotton soil'.
+Black soil, alluvial soil, and loamy soil are the best soils for growing cotton. Black soil holds moisture for a long time, which is why it is called 'black cotton soil'.
 
 ---
 
 ## Q: Which crops should I grow in the Rabi season in Punjab?
 
 **v2 alone:**
-In the Rabi season in Punjab, you can grow wheat, barley, oats, gram (chana), mustard and linseed (til), pea (tahari) and buckwheat (bajra). For wheat, sow in October–November; for barley, oats and gram (chana), sow in November–December; for mustard and linseed (til), pea (tahari) and buckwheat (bajra), sow in December–January.
+In the Rabi season in Punjab, you can grow wheat, barley, oats, gram (chana), mustard and others. For wheat, sow in October–November; for barley, oats and gram (chana), sow in November–December; for mustard, sow in December–January.
 
 **v2 + crops.py facts:**
-For the Rabi (winter) season in Punjab, suitable crops include wheat, peas (matar), potato, jowar (sorghum), barley, gram (chana), mustard, lentil (masoor), and onion. These crops are typically sown after the monsoon in October–December and harvested in February–April. Exact dates may vary by region and variety, so it's advisable to follow your state agriculture department's guidance for specific planting times.
+For the rabi (winter) season in Punjab, you can grow wheat, peas (matar), potato, jowar (sorghum), barley, gram (chana), mustard, lentil (masoor), and onion. These crops are sown after the monsoon in October–December and harvested in February–April. Exact dates may vary by region and variety, so it's advisable to follow your state agriculture department's recommendations for specific guidance.
 
 ---
 
 ## Q: काली मिट्टी में खरीफ के मौसम में कौन सी फसल उगानी चाहिए?
 
 **v2 alone:**
-काली मिट्टी में खरीफ के मौसम में ज्वार, धान, बाजरा, गेहूं, चना, सोयाबीन, उड़द, भिंडी, तरबूज, मटर और कपास उगाए जा सकते हैं।
+काली मिट्टी में खरीफ के मौसम में ज्वार, बाजरा, धनिया (हलदी), भिंडी, तरबूज और कपास उगाने चाहिए। इनकी पैकेट में 10-20 किलोग्राम खाद्य अंकुरण जल (एस. सी. ओ.) मिलता है, और इनमें बुवाई के 15-20 दिन बाद 30 किलोग्राम यूरिया (पोटाश) मिलता है।
 
 **v2 + crops.py facts:**
-काली मिट्टी (रेगुर) में खरीफ के मौसम में ज्वार, कपास, सोयाबीन, अरहर (तुअर), उड़द, मिर्च और सूरजमुखी उगाने योग्य हैं।
+काली मिट्टी (रेगुर) में खरीफ के मौसम में ज्वार, कपास, सोयाबीन, अरहर (तुअर), उड़द, मिर्च और सूरजमुखी उगाने योग्य हैं। काली मिट्टी चिकनी होती है, लंबे समय तक नमी रोकती है और इसमें कैल्शियम, मैग्नीशियम और पोटाश भरपूर होते हैं, लेकिन नाइट्रोजन और फॉस्फोरस कम होते हैं। खरीफ फसलें मानसून की शुरुआत में जून–जुलाई में बोई जाती हैं और सितंबर–नवंबर में काटी जाती हैं।
 
 ---
 
 ## Q: गेहूं की बुवाई का सही समय क्या है?
 
 **v2 alone:**
-गेहूं की बुवाई जायद और मध्य ग्रीष्मकाल (अप्रैल–जून) में की जाती है। इसके लिए दोमट मिट्टी, बलुई मिट्टी और रेगुर से भरी मिट्टी सबसे उपयुक्त है।
+गेहूं की बुवाई जायद और गर्मियों के मध्य में, अक्टूबर–नवंबर में की जाती है। इसकी पौध लगभग 200–250 दिन तक बढ़ती हैं और फलन का समय मई–जुलाई होता है।
 
 **v2 + crops.py facts:**
 गेहूं की बुवाई रबी में अक्टूबर–नवंबर में की जाती है। उत्तर भारत में समय पर बुवाई का सबसे अच्छा समय 1 से 25 नवंबर है; पहली सिंचाई बुवाई के 20–25 दिन बाद ताजमूल (क्राउन रूट) अवस्था पर करें।
@@ -41,80 +41,80 @@ For the Rabi (winter) season in Punjab, suitable crops include wheat, peas (mata
 ## Q: Bhai, meri zameen ki mitti sandy hai, kaunsi fasal lagaun?
 
 **v2 alone:**
-Sandy mitti mein paani kharab hota hai, isliye ye faslein nahi chale sakti. Tumhe loamy ya alluvial mitti chuno, jo better drainage aur moisture retain karne wali ho. Agar tumhara area sandy hai toh jyada paani se bachane ke liye kisi achhi drainage system ko banao. Aur agar zaroorat ho toh soil testing karwa lo, yeh help karega ki kis type ka fertilizer use karna chahiye.
+Yaar, sandy mitti mein jharokh aur kharbooja best hote hain. Agar tu iski jagah moong ya urad lagata hai toh achha nahi rahega. Thoda paani bhi kam hota hai is mitti mein, toh agar tu aisa kar raha hai toh dhyan rakho. Aur haan, koi bhi fasal laga ke pehle soil test karwa le, taaki pH aur nutrients check ho sake.
 
 **v2 + crops.py facts:**
-Yaar, sandy mitti mein paani jaldi nikalta hai, isliye sookha jhelne wali faslein best hote hain. Tumhe bajra, ragi (mandua), moongfali, moong, til, bhindi, jau, chana, sarson aur aloo laga sakte ho. Agar organic khaad daal do toh mitti sudhar jaati hai. Exact dates region aur variety ke hisaab se badhte hain; apne state ki agriculture department ko bhi follow karo.
+Yaar, agar teri mitti sandy hai toh sookha jhelne wali faslein best hongi. Tum bajra, ragi (mandua), moongfali, moong, til, bhindi, jau, chana, sarson aur aloo laga sakte ho. Ye faslein sandy mitti ke liye perfect hain aur organic khaad daalne se mitti sudh jaati hai. Exact dates region aur variety ke hisaab se badhti hain, isliye tum apne state ki agriculture department ko bhi follow kar sakte ho.
 
 ---
 
 ## Q: Kharif season mein dhaan ki kheti kab shuru karni chahiye?
 
 **v2 alone:**
-Dhaan: Kharif mein iski buvai June–July mein hoti hai. Dhaan ke liye balui mitti (alluvial soil) aur domat mitti (loamy soil) best hai, aur bhunne wali mitti (clayey soil) ka bhi use kar sakta hai; iski paani ki zaroorat zyada hai.
+Dhaan ke liye lagbhag 10–12 cm baarish hone se baad, ya phir jab soil moisture 60–70% ho jaye toh buvai karne ka time hai. Dhaan: kharif mein iski buvai June–July mein hoti hai.
 
 **v2 + crops.py facts:**
-Dhaan ko kharif faslein monsoon shuru hone par June–July mein boyi jaati hain aur September–November mein kaati jaati hain. Dhaan: kharif mein transplanting June–July, harvest October–November; duration 110–150 din hai.
+Kharif season mein dhaan ki kheti June–July mein shuru karni chahiye. Isko transplant karne ke liye nursery lagbhag 3–4 hafte pehle daalna padta hai aur shuru mein khet mein 2–5 cm paani bhara rakho.
 
 ---
 
 ## Q: My field has red soil and I have little water. What can I plant this monsoon?
 
 **v2 alone:**
-For red soil with limited water during the monsoon, consider drought-tolerant crops like bajra (pearl millet), jowar (sorghum) or ragi (tirari). These crops are adapted to low moisture conditions and can withstand dry spells. Plant them in early monsoon for better establishment and yield.
+For red soil with limited water, consider bajra (pearl millet), ragi (finger millet) or jowar (sorghum). Bajra is drought-tolerant and grows well in dry conditions; it matures early and requires little water. Ragi needs less water than rice but still benefits from occasional irrigation during the growing season. Jowar is also tolerant of low rainfall, with good yields possible even under moderate moisture levels. All these crops are adapted to red soil and can withstand limited water availability.
 
 **v2 + crops.py facts:**
-With red soil and limited water availability during the monsoon season (June–July), you should consider low-water crops that are suitable for this type of soil. Crops like bajra (pearl millet), ragi (finger millet), groundnut, arhar (pigeon pea / tur), sesame (til), maize, turmeric, and chilli are well-suited to red soil and require less water compared to high-water crops such as rice and sugarcane. These crops can help you make the most of your available resources while still achieving a successful harvest.
+With red soil and limited water, you can plant bajra (pearl millet), ragi (finger millet), groundnut, arhar (pigeon pea / tur), sesame (til), maize, turmeric or chilli in the kharif (monsoon) season. These crops are adapted to low-water conditions and perform well on red soil. Exact dates vary by region and variety; follow your state agriculture department for specific guidance.
 
 ---
 
 ## Q: क्या मैं गेहूं खरीफ में लगा सकता हूँ?
 
 **v2 alone:**
-नहीं, गेहूं खरीफ की फसल नहीं है। गेहूं रबी की फसल है। गेहूं: रबी में इसकी बुवाई अक्टूबर–नवंबर में की जाती है। खरीफ की फसलों के लिए सही समय देखें।
+नहीं, गेहूं नहीं खरीफ की फसल है। गेहूं रबी की फसल है। गेहूं: रबी में इसकी बुवाई अक्टूबर–नवंबर में की जाती है। खरीफ की सबसे लोकप्रिय फसलें मटर, भिंडी, बाजरा, धान, मक्का और रागी हैं।
 
 **v2 + crops.py facts:**
-नहीं, गेहूं खरीफ में नहीं बोई जाती। गेहूं रबी की फसल है और इसे अक्टूबर–नवंबर में बोया जाता है, जबकि खरीफ की फसलें जून–जुलाई में बोई जाती हैं।
+नहीं, गेहूं खरीफ में नहीं बोई जाती। गेहूं की रबी फसल अक्टूबर–नवंबर में बोई जाती है और मार्च–अप्रैल में काटी जाती है। खरीफ में गेहूं नहीं उगती, इसके बजाय धान, मक्का, बाजरा, ज्वार, रागी (मंडुआ), कपास, सोयाबीन, मूंगफली, अरहर (तुअर) और मूंग उगाए जा सकते हैं।
 
 ---
 
 ## Q: Mere paas domat mitti hai, rabi mein kya lagana sahi rahega?
 
 **v2 alone:**
-Domat mitti (alluvial soil) mein rabi ke liye jute ki fasal best hai. Jute: 10–25 cm paani chahiye aur iski jagah bharai, gurdaan aur kharbooja bhi lag sakti hain. Isko medium paani chahiye aur achha drainage hona chahiye.
+Domat mitti (alluvial soil) mein rabi ke liye jute ka ishara aata hai. Jute: rabi ki fasal kaunsi hai aur jab lagai jaati hai?
 
 **v2 + crops.py facts:**
-Domat mitti (loamy soil) mein rabi ke liye jowar, gehun, jau, chana, sarson, masoor, matar, aloo, pyaz aur lahsun lagane ka best option hai. Ye faslen domat mitti ki drainage achhi hoti hai, nami rehti hai aur jutai aasaan hoti hai. Rabi ki faslein monsoon ke baad October–December mein boyi jaati hain aur February–April mein kaati jaati hain. Exact dates vary by region and variety; farmers should also follow their state agriculture department's advice.
+Domat mitti (loamy soil) aur rabi ki faslein ke liye jowar, gehun, jau, chana, sarson, masoor, matar, aloo, pyaz aur lahsun lagane ka best option hai. Rabi ki faslein monsoon ke baad October–December mein boyi jaati hain aur February–April mein kaati jaati hain. Exact dates vary by region and variety; farmers should also follow their state agriculture department.
 
 ---
 
 ## Q: How do I control aphids in mustard?
 
 **v2 alone:**
-Use insecticides such as imidacloprid or chlorpyrifos at a rate of 0.5-1 liter per acre to control aphids in mustard.
+Use neem oil at 1% concentration to control aphids in mustard. Neem oil acts as a natural insecticide and helps repel aphids from the plants, reducing their population and minimizing damage to the crop.
 
 **v2 + crops.py facts:**
-Use neem oil spray at 1% concentration to control aphids in mustard. Neem oil acts as a natural insecticide and helps repel aphids from the plants, reducing their population and minimizing damage to the crop.
+Use insecticides like imidacloprid or chlorpyrifos at a rate of 0.5-1 liter per acre to control aphids in mustard.
 
 ---
 
 ## Q: chane ki buvai kab karein aur kis mitti mein?
 
 **v2 alone:**
-Chane ke liye domat mitti (alluvial soil), kaali mitti (black soil) aur jalodh (paddy field) best hai, aur mitti ka pH lagbhag 6.0–7.5 hona chahiye. Chane ko medium paani chahiye; bahut kam ya bahut zyada paani mein iski growth behtar nahi hoti.
+Chane ke liye domat mitti (alluvial soil), balui mitti (loamy soil) aur jalodh (paddy) mitti best hai, aur mitti ka pH lagbhag 6.0–7.5 hona chahiye. Chane ko medium paani chahiye; isko zyada nami se bachana padta hai.
 
 **v2 + crops.py facts:**
-Chane ka sowing rabi mein October–November mein hota hai aur unka harvest February–April tak aa jaata hai. Chana best domat mitti (loamy soil), kaali mitti (black soil), retili / balui mitti (sandy soil) aur jalodh (alluvial) mitti mein lagta hai. Soil pH 6.0–8.0 hona chahiye aur paani ka requirement kam hai.
+Chane ka buvai rabi ki fasal ke liye October–November mein hoti hai, aur unka fasla February–April tak tayyar hota hai. Chana domat mitti (loamy soil), kaali mitti (black soil), retili / balui mitti (sandy soil) aur jalodh (alluvial) mitti mein best hota hai, aur iski mitti ki pH lagbhag 6.0–8.0 honi chahiye; paani ke liye kam zarurat hai.
 
 ---
 
 ## Q: Can I grow potato in summer?
 
 **v2 alone:**
-No, potatoes are not grown in summer. Potatoes are a cool-season crop. In India, they are sown in winter and harvested in spring. For potatoes, in the kharif (monsoon) season plant them in June–July; for potatoes, in the zaid (summer) season plant them in March–April; for potatoes, in the rabi (winter) season plant them in October–November.
+No, potatoes are not grown in summer. Potatoes are a winter crop. In the winter season, potatoes are sown in October–November. For potatoes, in the north and central India, they are usually transplanted from nursery beds in November–December. They take 100–120 days and are harvested in March–April.
 
 **v2 + crops.py facts:**
-No, potato is not grown in the summer (zaid) season. Potato is mainly a rabi (winter) crop, sown in October–November and harvested in January–March. In the zaid (summer) season, crops like moong (green gram), urad (black gram), okra (bhindi), watermelon, muskmelon, cucumber, bottle gourd (lauki), sunflower are grown instead.
+No, potatoes are not grown in the summer season. Potatoes are primarily grown in the rabi (winter) season, with sowing occurring in October–November and harvest taking place in January–March. For zaid (summer) crops, suitable options include moong (green gram), urad (black gram), okra (bhindi), watermelon, muskmelon, cucumber, bottle gourd (lauki), and sunflower.
 
 ---
 
