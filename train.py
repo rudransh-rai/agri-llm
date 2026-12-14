@@ -22,9 +22,21 @@ p.add_argument("--out", default="out/agri-qwen3-4b-lora")
 p.add_argument("--bs", type=int, default=2, help="per-device batch size")
 p.add_argument("--accum", type=int, default=8, help="gradient accumulation steps")
 p.add_argument("--no_gc", action="store_true", help="disable gradient checkpointing (faster, more VRAM)")
+p.add_argument("--train", default="data/train.jsonl")
+p.add_argument("--eval", default="data/eval.jsonl")
+p.add_argument("--init_adapter", default=None, help="continue training this LoRA adapter (e.g. v1) instead of a new one")
+p.add_argument("--lr", type=float, default=2e-4)
+p.add_argument("--eval_steps", type=int, default=200)
 args = p.parse_args()
 
+# Plain ChatML, same as Qwen3-4B-Instruct-2507 / Ollama. Unsloth's copy of the template inserts an empty
+# <think></think> block before every assistant answer, which v1 learned to print; this removes it.
+CHATML = (
+    "{%- for m in messages %}{{- '<|im_start|>' + m['role'] + '\\n' + m['content'] + '<|im_end|>\\n' }}{%- endfor %}"
+    "{%- if add_generation_prompt %}{{- '<|im_start|>assistant\\n' }}{%- endif %}"
+)
 tok = AutoTokenizer.from_pretrained(BASE)
+tok.chat_template = CHATML
 model = AutoModelForCausalLM.from_pretrained(
     BASE,
     device_map={"": 0},
@@ -34,7 +46,7 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 model.config.use_cache = False
 
-ds = load_dataset("json", data_files={"train": "data/train.jsonl", "eval": "data/eval.jsonl"})
+ds = load_dataset("json", data_files={"train": args.train, "eval": args.eval})
 ds = ds.remove_columns(["source"])
 
 lora = LoraConfig(
@@ -49,7 +61,7 @@ cfg = SFTConfig(
     per_device_train_batch_size=args.bs,
     gradient_accumulation_steps=args.accum,  # effective batch = bs * accum
     per_device_eval_batch_size=2,
-    learning_rate=2e-4,
+    learning_rate=args.lr,
     lr_scheduler_type="cosine",
     warmup_ratio=0.03,
     optim="paged_adamw_8bit",
@@ -60,17 +72,25 @@ cfg = SFTConfig(
     completion_only_loss=True,           # learn only the assistant answers
     logging_steps=10,
     eval_strategy="steps",
-    eval_steps=200,
+    eval_steps=args.eval_steps,
     save_strategy="steps",
-    save_steps=200,
+    save_steps=args.eval_steps,
     save_total_limit=2,
     report_to="none",
     dataloader_num_workers=0,            # Windows-safe
 )
 
+if args.init_adapter:
+    from peft import PeftModel, prepare_model_for_kbit_training
+    model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=not args.no_gc)
+    model = PeftModel.from_pretrained(model, args.init_adapter, is_trainable=True)
+    peft_cfg = None
+else:
+    peft_cfg = lora
+
 trainer = SFTTrainer(
     model=model, args=cfg, processing_class=tok,
-    train_dataset=ds["train"], eval_dataset=ds["eval"], peft_config=lora,
+    train_dataset=ds["train"], eval_dataset=ds["eval"], peft_config=peft_cfg,
 )
 trainer.model.print_trainable_parameters()
 import glob, os

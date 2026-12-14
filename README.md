@@ -35,7 +35,22 @@ py -3.12 -m venv .venv
 
 Speed on RTX 3050 6 GB (effective batch 16): batch 2x8 ~55 s/step at 5.7 GB; batch 1x16 ~55 s/step at 4.3 GB
 (GPU-compute bound, not memory); without gradient checkpointing -> out of memory. Full 9.5k examples ~ 9 h.
-- [ ] Export LoRA to GGUF, serve with Ollama (OpenAI-compatible API on `localhost:11434`)
+- [x] v1 tested (`results/test_v1.md`): Hinglish style much better, but wrong sowing months/seasons on crop questions, "contact KVK" habit in Hindi, empty `<think></think>` prefix
+- [x] v1 LoRA converted to GGUF (`out/agri-lora-f16.gguf`, 63 MB)
+- [ ] Ollama: current Ollama no longer accepts LoRA `ADAPTER`s, so the adapter has to be merged into full fp16 weights and converted to GGUF
+- [x] v2 data: `crops.py` reference table (34 crops, 7 soils, kharif/rabi/zaid) -> `gen_crop_data.py` -> 1,242 EN/HI/Hinglish Q&A incl. "can I grow X in Y?" corrections; `prepare_v2.py` mixes in 1,400 replayed v1 examples with KVK endings trimmed -> 2,542 train / 100 eval
+- [x] Training fix: plain ChatML template (no empty think block); `train.py --init_adapter` continues from v1
+- [ ] v2 training (~160 steps, ~2 h)
+
+## v2
+
+```powershell
+.venv\Scripts\python.exe gen_crop_data.py
+.venv\Scripts\python.exe prepare_v2.py
+.venv\Scripts\python.exe train.py --train data/train_v2.jsonl --eval data/eval_v2.jsonl --init_adapter out/agri-qwen3-4b-lora --out out/agri-qwen3-4b-lora-v2 --bs 1 --accum 16 --lr 1e-4 --epochs 1 --eval_steps 50
+```
+
+`crops.py` can also be used directly by apps as a lookup table for crop / soil / season facts.
 
 ## Prepared data
 
