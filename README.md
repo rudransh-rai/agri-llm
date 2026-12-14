@@ -3,7 +3,7 @@
 QLoRA fine-tune of **Qwen3-4B-Instruct-2507** into an agriculture assistant that answers in
 **English, Hindi and Hinglish**, sized to train on an RTX 3050 6 GB laptop GPU and serve locally through Ollama.
 
-## Data (downloaded from Hugging Face, not committed)
+## Data (downloaded from Hugging Face; raw copies in `data/raw`)
 
 | Source | Language | Used |
 |---|---|---|
@@ -24,6 +24,29 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe train.py --max_steps 20 # smoke test
 .venv\Scripts\python.exe train.py                # full run -> out/agri-qwen3-4b-lora
 ```
+
+## Using it in your app
+
+1. Ollama must be running with `krishimitra:v2` (`ollama create krishimitra:v2 -f Modelfile`).
+2. Start the API (optional key for when it is exposed beyond your PC):
+
+```powershell
+$env:KRISHIMITRA_API_KEY = "choose-a-long-random-secret"   # optional
+.venv\Scripts\python.exe server.py --port 8000
+```
+
+3. Call it like OpenAI:
+
+```python
+from openai import OpenAI
+client = OpenAI(base_url="http://localhost:8000/v1", api_key="choose-a-long-random-secret")
+r = client.chat.completions.create(model="krishimitra", messages=[{"role": "user", "content": "gehun kab boyein?"}])
+print(r.choices[0].message.content)
+```
+
+or simply `POST /ask` with `{"question": "..."}` -> `{"answer": "...", "facts_used": true}`.
+
+How grounding works: questions naming a crop, soil or season (and asking about timing, soil, water or what to grow) get verified facts from `crops.py` added to the prompt. Other questions (pests, fertilizer, general) go to the model as-is, so treat pesticide names and doses as unverified. To cover more crops, add rows to `CROPS` in `crops.py`; no retraining needed.
 
 ## Status
 
@@ -46,7 +69,7 @@ Speed on RTX 3050 6 GB (effective batch 16): batch 2x8 ~55 s/step at 5.7 GB; bat
 - [x] v2 merged (`out/merged-v2`, fp16, 7.6 GB) -> GGUF q8_0 (`out/krishimitra-v2-q8_0.gguf`, 4.3 GB) -> Ollama `krishimitra:v2` via `Modelfile` (ChatML, temp 0.3). OpenAI-compatible API at `http://localhost:11434/v1/chat/completions`, ~8-14 s per answer on the RTX 3050
 - [x] Everything in this repo: raw + processed data (`data/`), v1 and v2 adapters with checkpoints (`out/`, via Git LFS), logs, results
 - [x] Full merged model (fp16 safetensors) + q8_0 GGUF + model card on Hugging Face (private): https://huggingface.co/Rudranxh/krishimitra-qwen3-4b
-- [ ] Next: ground answers in the `crops.py` table at inference time (lookup -> prompt) for reliable crop/soil/season facts
+- [x] Grounded answers: `krishimitra.py` finds crops/soils/seasons/state/"little water" in EN/HI/Hinglish questions, adds the matching `crops.py` facts (in the user's language) to the prompt; `server.py` serves it as an OpenAI-compatible API. Test: `results/test_grounded.md` (all 12 crop answers now match the table; v2 alone got several wrong)
 
 ## v2
 
