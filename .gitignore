@@ -6,3 +6,5 @@ out/merged-*/
 out/*q8_0.gguf
 # no license declared upstream: kept locally, not published (get it from huggingface.co/datasets/argilla/farming)
 data/raw/argilla_farming_0.parquet
+# live API request logs (change on every request)
+logs/server.*.log
