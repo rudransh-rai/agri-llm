@@ -12,7 +12,7 @@ QLoRA fine-tune of **Qwen3-4B-Instruct-2507** into an agriculture assistant that
 | [me-nabi/hindikrishi-farmer-advisory-dataset](https://huggingface.co/datasets/me-nabi/hindikrishi-farmer-advisory-dataset) | Hindi | 3,500 |
 | [DSMJ910/hinglish-instruct-10k](https://huggingface.co/datasets/DSMJ910/hinglish-instruct-10k) | Hinglish (general chat, for style) | 2,500 |
 
-Raw parquet files go in `data/raw/`.
+Raw parquet files go in `data/raw/`. `argilla/farming` declares no license, so its raw file is not included here; download it from the link above.
 
 ## Steps
 
