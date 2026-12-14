@@ -44,6 +44,8 @@ r = client.chat.completions.create(model="krishimitra", messages=[{"role": "user
 print(r.choices[0].message.content)
 ```
 
+**Test chat UI:** `.venvScriptsstreamlit run chat_app.py`, then open http://localhost:8501 (set the API URL and key in the sidebar; the key is read from `.env` if present).
+
 **From your PC (free):** [deploy/local/README.md](deploy/local/README.md): Cloudflare quick tunnel, public HTTPS, API key.
 **Cloud GPU:** [deploy/gcp/README.md](deploy/gcp/README.md): Google Cloud VM with a T4 GPU, HTTPS, API key; one command.
 
