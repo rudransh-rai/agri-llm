@@ -45,7 +45,8 @@ Speed on RTX 3050 6 GB (effective batch 16): batch 2x8 ~55 s/step at 5.7 GB; bat
 - [x] `merge_lora.py`: low-RAM LoRA merge into fp16 shards (one tensor at a time)
 - [x] v2 merged (`out/merged-v2`, fp16, 7.6 GB) -> GGUF q8_0 (`out/krishimitra-v2-q8_0.gguf`, 4.3 GB) -> Ollama `krishimitra:v2` via `Modelfile` (ChatML, temp 0.3). OpenAI-compatible API at `http://localhost:11434/v1/chat/completions`, ~8-14 s per answer on the RTX 3050
 - [x] Everything in this repo: raw + processed data (`data/`), v1 and v2 adapters with checkpoints (`out/`, via Git LFS), logs, results
-- [ ] Full merged model + GGUF on Hugging Face (private): Rudranxh/krishimitra-qwen3-4b
+- [x] Full merged model (fp16 safetensors) + q8_0 GGUF + model card on Hugging Face (private): https://huggingface.co/Rudranxh/krishimitra-qwen3-4b
+- [ ] Next: ground answers in the `crops.py` table at inference time (lookup -> prompt) for reliable crop/soil/season facts
 
 ## v2
 
