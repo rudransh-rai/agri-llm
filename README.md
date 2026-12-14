@@ -44,6 +44,8 @@ r = client.chat.completions.create(model="krishimitra", messages=[{"role": "user
 print(r.choices[0].message.content)
 ```
 
+**Cloud:** see [deploy/gcp/README.md](deploy/gcp/README.md) (Google Cloud VM with a T4 GPU, HTTPS, API key; one command).
+
 or simply `POST /ask` with `{"question": "..."}` -> `{"answer": "...", "facts_used": true}`.
 
 How grounding works: questions naming a crop, soil or season (and asking about timing, soil, water or what to grow) get verified facts from `crops.py` added to the prompt. Other questions (pests, fertilizer, general) go to the model as-is, so treat pesticide names and doses as unverified. To cover more crops, add rows to `CROPS` in `crops.py`; no retraining needed.
