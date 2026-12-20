@@ -46,6 +46,8 @@ print(r.choices[0].message.content)
 
 **Test chat UI:** `.venv\Scripts\streamlit run chat_app.py`, then open http://localhost:8501 (set the API URL and key in the sidebar; the key is read from `.env` if present).
 
+**Google Colab (T4 GPU):** open [colab/krishimitra_colab.ipynb](https://colab.research.google.com/github/rudransh-rai/agri-llm/blob/main/colab/krishimitra_colab.ipynb), pick a T4 runtime, Run all.
+
 **From your PC (free):** [deploy/local/README.md](deploy/local/README.md): Cloudflare quick tunnel, public HTTPS, API key.
 **Cloud GPU:** [deploy/gcp/README.md](deploy/gcp/README.md): Google Cloud VM with a T4 GPU, HTTPS, API key; one command.
 
