@@ -73,7 +73,7 @@ if not os.path.exists("/usr/local/bin/cloudflared"):
     subprocess.run(["wget", "-q", "-O", "/usr/local/bin/cloudflared",
                     "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64"], check=True)
     os.chmod("/usr/local/bin/cloudflared", 0o755)
-subprocess.run(["pkill", "-f", "--url http://127.0.0.1:8000"])
+subprocess.run(["pkill", "-f", "cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8000"])
 bg(["cloudflared", "tunnel", "--no-autoupdate", "--url", "http://127.0.0.1:8000"], "/tmp/tunnel.log")
 for _ in range(60):
     m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", open("/tmp/tunnel.log").read())
