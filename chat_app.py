@@ -38,12 +38,17 @@ with st.sidebar:
         try:
             h = requests.get(f"{base}/health", timeout=10).json()
             st.success(f"Online: {h.get('model')}")
-            r = requests.post(f"{base}/ask", json={"question": "hi"}, timeout=10,
-                              headers={"Authorization": "Bearer wrong-key"})
-            if r.status_code == 401:
-                st.info("Auth is ON (wrong keys are rejected)")
+            # An empty /ask body costs nothing: 401 = key rejected, 400 = key accepted.
+            if not key:
+                st.warning("Enter your API key above, then check again")
             else:
-                st.warning("Auth looks OFF: the server accepted a wrong key")
+                r = requests.post(f"{base}/ask", json={}, timeout=10,
+                                  headers={"Authorization": f"Bearer {key}"})
+                if r.status_code == 401:
+                    st.error("Your API key is NOT accepted. Copy the key from the latest output of "
+                             "the key cell in Colab (each run makes a new key).")
+                else:
+                    st.success("Your API key is accepted ✅")
         except Exception as e:
             st.error(f"Cannot reach the API: {e}")
 
