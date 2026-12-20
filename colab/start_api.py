@@ -37,7 +37,7 @@ def wait(url, secs=60):
 
 
 def bg(cmd, log, env=None, cwd=None):
-    return subprocess.Popen(cmd, env=env, cwd=cwd, stdout=open(log, "w"), stderr=subprocess.STDOUT,
+    return subprocess.Popen(cmd, env=env, cwd=cwd, stdin=subprocess.DEVNULL, stdout=open(log, "w"), stderr=subprocess.STDOUT,
                             start_new_session=True)
 
 

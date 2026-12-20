@@ -21,7 +21,7 @@ env.pop("KRISHIMITRA_API_KEY", None)  # never pre-fill the key on a public dashb
 subprocess.Popen([sys.executable, "-m", "streamlit", "run", os.path.join(REPO, "chat_app.py"),
                   "--server.port", str(PORT), "--server.address", "127.0.0.1", "--server.headless", "true",
                   "--browser.gatherUsageStats", "false"],
-                 cwd=REPO, env=env, stdout=open("/tmp/dashboard.log", "w"), stderr=subprocess.STDOUT,
+                 cwd=REPO, env=env, stdin=subprocess.DEVNULL, stdout=open("/tmp/dashboard.log", "w"), stderr=subprocess.STDOUT,
                  start_new_session=True)  # keeps running after this script exits
 
 for _ in range(60):
@@ -39,7 +39,8 @@ if not os.path.exists("/usr/local/bin/cloudflared"):
                     "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64"], check=True)
     os.chmod("/usr/local/bin/cloudflared", 0o755)
 subprocess.Popen(["cloudflared", "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{PORT}"],
-                 stdout=open("/tmp/dashboard_tunnel.log", "w"), stderr=subprocess.STDOUT, start_new_session=True)
+                 stdin=subprocess.DEVNULL, stdout=open("/tmp/dashboard_tunnel.log", "w"), stderr=subprocess.STDOUT,
+                 start_new_session=True)
 
 for _ in range(60):
     m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", open("/tmp/dashboard_tunnel.log").read())
