@@ -117,7 +117,7 @@ if prompt:
                                   headers={"Authorization": f"Bearer {key}"},
                                   json={"model": "krishimitra", "messages": history, "temperature": temp})
                 if r.status_code == 401:
-                    answer, meta = "❌ **Invalid API key.** Check the key in the sidebar.", ""
+                    answer, meta = "❌ **Invalid API key.** Use the key from the **latest** output of the key cell in Colab (each run of that cell makes a new key and restarts the API).", ""
                 elif r.status_code != 200:
                     answer, meta = f"❌ API error {r.status_code}: {r.text[:300]}", ""
                 else:
